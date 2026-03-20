@@ -1,0 +1,89 @@
+/*
+ * Copyright (c) 2025 Amazon.com, Inc. or its affiliates.  All rights reserved.
+ *
+ * PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+ */
+
+cc_binary {
+    name: "amazon.hardware.aas-service",
+    relative_install_path: "hw",
+    vintf_fragments: ["manifest/aas-service-default.xml"],
+    vendor: true,
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "amazon.hardware.aas-V1-ndk",
+        "libutils",
+        "liblog",
+        "libcutils",
+    ],
+    srcs: [
+        "*.cpp",
+    ],
+    local_include_dirs: ["include"],
+    defaults: ["aas_service_defaults", "aas_service_dolby_defaults"],
+}
+
+soong_config_module_type {
+    name: "aas_service_cc_defaults",
+    module_type: "cc_defaults",
+    config_namespace: "aas",
+    variables: ["have_libasp", "board_device_type"],
+    properties: ["cflags", "shared_libs", "init_rc"],
+}
+
+soong_config_bool_variable {
+    name: "have_libasp",
+}
+
+soong_config_string_variable {
+    name: "board_device_type",
+    values: [
+        "tablet",
+    ],
+}
+
+aas_service_cc_defaults {
+    name: "aas_service_defaults",
+
+    soong_config_variables: {
+        have_libasp: {
+            cflags: ["-DLIBASP"],
+            shared_libs: [
+                "libaudioutils",
+                "libasp",
+            ],
+        },
+        board_device_type: {
+            conditions_default: {
+                init_rc: ["init/aas-service-default.rc"],
+            },
+        },
+    }
+}
+
+soong_config_module_type {
+    name: "aas_service_dolby_cc_defaults",
+    module_type: "cc_defaults",
+    config_namespace: "aas",
+    variables: ["have_dolby",],
+    properties: ["cflags", "shared_libs", "include_dirs"],
+}
+
+soong_config_bool_variable {
+    name: "have_dolby",
+}
+
+aas_service_dolby_cc_defaults {
+    name: "aas_service_dolby_defaults",
+
+    soong_config_variables: {
+        have_dolby: {
+            cflags: ["-DDOLBY_ENABLE"],
+            include_dirs: ["vendor/dolby/ds/common/process/param/", "vendor/dolby/ds/include"],
+            shared_libs: [
+                "libdmshal",
+            ],
+        },
+    }
+}

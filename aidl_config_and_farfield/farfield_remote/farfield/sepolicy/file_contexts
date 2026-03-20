@@ -1,0 +1,11 @@
+#
+# Copyright (c) 2025 Amazon.com, Inc. or its affiliates. All rights reserved.
+#
+# PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+#
+
+# Farfield HAL service
+/vendor/bin/hw/amazon\.hardware\.farfield-service u:object_r:hal_farfield_default_exec:s0
+
+# Allow toggle_voice_wakeup to run, enable owl enable by default
+/vendor/bin/hw/toggle_voice_wakeup u:object_r:hal_farfield_default_exec:s0

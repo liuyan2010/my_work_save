@@ -1,0 +1,76 @@
+//
+// Copyright (c) 2025 Amazon.com, Inc. or its affiliates.  All rights reserved.
+// PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+//
+
+soong_config_string_variable {
+    name: "tinyalsa_flavor",
+    values: ["libtinyalsa", "libtinyalsa_master"],
+}
+
+soong_config_module_type {
+    name: "ffaudio_cc_defaults",
+    module_type: "cc_defaults",
+    config_namespace: "ffaudio",
+    variables: ["tinyalsa_flavor"],
+    properties: ["shared_libs", "include_dirs"],
+}
+
+ffaudio_cc_defaults {
+    name: "ffaudio_platform_defaults",
+    soong_config_variables: {
+        tinyalsa_flavor: {
+            libtinyalsa_master: {
+                shared_libs: ["libtinyalsa-master"],
+                include_dirs: ["vendor/mediatek/tv/external/tinyalsa-master/include"],
+            },
+            libtinyalsa: {
+                shared_libs: ["libtinyalsa"],
+                include_dirs: ["external/tinyalsa/include"],
+            },
+        },
+    },
+}
+
+
+cc_library_shared {
+    name: "libffaudiosource",
+    defaults: ["ffaudio_platform_defaults"],
+
+    srcs: [
+        "audio_source.cpp",
+        "audio_stream.cpp",
+        "reader_factory.cpp",
+        "alsa_reader.cpp",
+        "processor_factory.cpp",
+        "dsp_processor.cpp",
+        "dspless_processor.cpp",
+    ],
+
+    include_dirs: [
+        "vendor/tcl/opensource/extension/audio/amazon/farfield/audio/include",
+        "hardware/libhardware/include",
+        "system/media/audio/include",
+        "vendor/mediatek/tv/external/tinyalsa-master/include",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libutils",
+        "libcutils",
+        "libhardware",
+        "libtinyalsa-master",
+        "amazon.hardware.aas-client",
+        "amazon.hardware.aas-V1-ndk",
+    ],
+
+    proprietary: true,
+    owner: "amazon",
+
+    product_variables: {
+        debuggable: {
+            cflags: ["-DENABLE_AUDIO_CAPTURE"],
+        },
+    },
+}

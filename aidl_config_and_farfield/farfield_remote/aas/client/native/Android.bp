@@ -1,0 +1,57 @@
+/*
+ * Copyright (c) 2025 Amazon.com, Inc. or its affiliates.  All rights reserved.
+ *
+ * PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+ */
+
+cc_library_shared {
+    name: "amazon.hardware.aas-client",
+    srcs: ["*.cpp"],
+    shared_libs: [
+        "amazon.hardware.aas-V1-ndk",
+        "liblog",
+        "libbase",
+        "libcutils",
+        "libutils",
+        "libbinder_ndk",
+    ],
+    export_include_dirs: ["include"],
+    vendor: true,
+}
+
+cc_binary {
+    name: "test_capture",
+
+    srcs: [
+        "test/test_capture.cpp",
+        "AudioAlgoClient.cpp",
+        "AspEventCallback.cpp",
+        "DummyClient.cpp",
+    ],
+
+    local_include_dirs: [
+        "include",
+    ],
+
+    shared_libs: [
+        "liblog",
+        "libbase",
+        "libbinder_ndk",
+        "libutils",
+        "libbinder",
+    ],
+
+    static_libs: [
+        "amazon.hardware.aas-V1-ndk",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wno-unused-parameter",
+    ],
+
+    vendor: true,
+
+    init_rc: [],
+}

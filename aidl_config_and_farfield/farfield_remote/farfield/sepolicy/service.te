@@ -1,0 +1,2 @@
+# Farfield service
+type hal_farfield_service, hal_service_type, service_manager_type;

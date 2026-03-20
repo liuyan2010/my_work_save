@@ -1,0 +1,10 @@
+#
+# Copyright (c) 2022 - 2025 Amazon.com, Inc. or its affiliates.  All rights reserved.
+# PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+
+allow hal_audio_default vendor_default_prop:file { read open getattr };
+
+# allow idme access
+allow hal_audio_default proc_idme:dir search;
+allow hal_audio_default proc_idme:file r_file_perms;
+

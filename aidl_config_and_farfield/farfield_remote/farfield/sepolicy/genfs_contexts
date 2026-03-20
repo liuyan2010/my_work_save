@@ -1,0 +1,12 @@
+#
+# Copyright (c) 2025 Amazon.com, Inc. or its affiliates. All rights reserved.
+#
+# PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+#
+
+# Sysfs files created by kernel drivers
+genfscon sysfs /class/mic_mute/mute_state/state u:object_r:sysfs_mute_state:s0
+genfscon sysfs /devices/platform/mic_mute/mic_mute/mute_state/state u:object_r:sysfs_mute_state:s0
+genfscon sysfs /class/ffleds/brightness u:object_r:sysfs_leds:s0
+genfscon sysfs /class/ffleds/max_lightness u:object_r:sysfs_leds:s0
+

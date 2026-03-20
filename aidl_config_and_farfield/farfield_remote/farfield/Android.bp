@@ -1,0 +1,96 @@
+//
+// Copyright (c) 2025 Amazon.com, Inc. or its affiliates.  All rights reserved.
+// PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+//
+cc_binary {
+    name: "amazon.hardware.farfield-service",
+    relative_install_path: "hw",
+    init_rc: ["amazon.hardware.farfield-service.rc"],
+    vintf_fragments: ["amazon.hardware.farfield-service.xml"],
+    vendor: true,
+
+    srcs: [
+        "Farfield.cpp",
+        "service.cpp",
+        "LedAnimationManager.cpp",
+        "UEventMonitor.cpp",
+    ],
+
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libhardware",
+        "liblog",
+        "libutils",
+        "libffaudiosource",
+        "amazon.hardware.farfield-V1-ndk",
+    ],
+
+    include_dirs: [
+        "vendor/tcl/opensource/extension/audio/amazon/farfield/audio/include",
+    ],
+}
+
+cc_binary {
+    name: "test_audio_recording",
+    relative_install_path: "hw",
+    vendor: true,
+    proprietary: true,
+
+    srcs: [
+        "test/test_audio_recording.cpp",
+    ],
+
+    shared_libs: [
+        "liblog",
+        "libbase",
+        "libbinder",
+        "libutils",
+        "libcutils",
+        "libbinder_ndk",
+        "amazon.hardware.farfield-V1-ndk",
+    ],
+}
+
+cc_binary {
+    name: "test_led_pattern",
+    relative_install_path: "hw",
+    vendor: true,
+    proprietary: true,
+
+    srcs: [
+        "test/test_led_pattern.cpp",
+    ],
+
+    shared_libs: [
+        "liblog",
+        "libbase",
+        "libbinder",
+        "libutils",
+        "libcutils",
+        "libbinder_ndk",
+        "amazon.hardware.farfield-V1-ndk",
+    ],
+}
+
+cc_binary {
+    name: "toggle_voice_wakeup",
+    relative_install_path: "hw",
+    vendor: true,
+    proprietary: true,
+
+    srcs: [
+        "test/toggle_voice_wakeup.cpp",
+    ],
+
+    shared_libs: [
+        "liblog",
+        "libbase",
+        "libbinder",
+        "libutils",
+        "libcutils",
+        "libbinder_ndk",
+        "amazon.hardware.farfield-V1-ndk",
+    ],
+}

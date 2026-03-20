@@ -1,0 +1,31 @@
+Farfield HAL
+---
+## Folder Structure
+  - Android.mk (top level makefile)
+  - README.md (current instruction file)
+  - audio_source
+    - Android.mk (compile current directory into libffaudiosource.so)
+    - audio_source.cpp (audio hal hooks, copy of mic_stream.cpp from libusbinputstream)
+    - audio_stream.h
+    - audio_stream.cpp (audio input stream implementation, copy of usb_audio.cpp from libusbinputstream)
+    - audio_reader.h
+    - alsa_reader.h
+    - alsa_reader.cpp (reader to read audio data from ALSA interfaces)
+    - reader_factory.cpp (create reader with specified type)
+    - audio_processor.h
+    - dsp_processor.h
+    - dsp_processor.cpp (data processor for dsp based solution)
+    - dspless_processor.h
+    - dspless_processor.cpp (data processor for dsp-less solution)
+    - processor_factory.cpp (create processor with specified type)
+    - ff_common_defs.h (definations for common usage)
+  - include
+    - audio_source_interface.h
+    - circular_buffer.h
+    - misc_utils.h
+    - pcm_wave_file.h
+  - sepolicy
+    - device.te
+    - file_contexts
+    - hal_audio_default.te
+

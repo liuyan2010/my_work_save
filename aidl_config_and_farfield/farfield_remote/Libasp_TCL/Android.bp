@@ -1,0 +1,83 @@
+//
+// Copyright (c) 2025 Amazon.com, Inc. or its affiliates.  All rights reserved.
+// PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+//
+
+soong_config_module_type {
+    name: "libasp_cc_defaults",
+    module_type: "cc_defaults",
+    config_namespace: "libasp",
+    variables: ["target_build_variant",],
+    properties: ["srcs"],
+}
+
+soong_config_string_variable {
+    name: "target_build_variant",
+    values: ["user", "userdebug",],
+}
+
+libasp_cc_defaults {
+    name: "libasp_defaults-ftv",
+    soong_config_variables: {
+        target_build_variant: {
+            userdebug: {
+                srcs: ["ftv/symbols/so32/libasp.so",],
+            },
+            user: {
+                srcs: ["ftv/so32/libasp.so",],
+            },
+        },
+    },
+    vendor: true,
+    export_include_dirs: ["ftv/include/asp"],
+    required: [
+        "ftv/data/vendor/etc/audio-algorithms/*.bin",
+        "ftv/data/vendor/etc/audio-algorithms/*.cfg",
+        "ftv/data/vendor/etc/audio-algorithms/*.xml",
+        "ftv/data/vendor/etc/audio-algorithms/*.json",
+        "ftv/data/vendor/etc/audio-algorithms/*.tflite",
+        // "libtensorflowlite_c",
+        // "libedgeflow_core_neon",
+    ],
+
+    shared_libs: [
+        "libaudioutils",
+        "libbinder",
+        "libc",
+        "libc++",
+        "libcutils",
+        "liblog",
+        "libmedia_helper",
+        "libspeexresampler",
+        "libutils",
+    ],
+    check_elf_files: false,
+}
+
+// cc_prebuilt_library_shared {
+//     name: "libtensorflowlite_c",
+//     vendor: true,
+//     export_include_dirs: ["include"],
+//     srcs: ["so64/libtensorflowlite_c.so",],
+//     check_elf_files: false,
+// }
+
+// cc_prebuilt_library_shared {
+//     name: "libedgeflow_core_neon",
+//     vendor: true,
+//     export_include_dirs: ["include"],
+//     srcs: ["so64/libedgeflow_core_neon.so",],
+//     check_elf_files: false,
+// }
+
+// cc_prebuilt_library_shared {
+//     name: "libpryon_lite",
+//     vendor: true,
+//     export_include_dirs: ["include"],
+//     
+
+cc_prebuilt_library_shared {
+    name: "libasp",
+    defaults: ["libasp_defaults-ftv"],
+}
+

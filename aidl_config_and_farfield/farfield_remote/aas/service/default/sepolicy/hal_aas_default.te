@@ -1,0 +1,28 @@
+#
+# Copyright (c) 2025 Amazon.com, Inc. or its affiliates.  All rights reserved.
+# PROPRIETARY/CONFIDENTIAL.  USE IS SUBJECT TO LICENSE TERMS.
+#
+
+# define file context type
+type hal_aas_default_exec, exec_type, vendor_file_type, file_type;
+
+# service domain
+type hal_aas_default, domain;
+hal_server_domain(hal_aas_default, hal_aas);
+init_daemon_domain(hal_aas_default);
+
+# define hal_aas_service
+type hal_aas_service, hal_service_type, protected_service, service_manager_type;
+
+# allow binder connection from client to server
+binder_call(hal_aas_client, hal_aas_server);
+hal_attribute_service(hal_aas, hal_aas_service);
+binder_use(hal_aas_server);
+binder_use(hal_aas_client);
+
+# let system_app use aas service
+hal_client_domain(system_app, hal_aas);
+
+# let platform_app use aas service
+hal_client_domain(platform_app, hal_aas);
+

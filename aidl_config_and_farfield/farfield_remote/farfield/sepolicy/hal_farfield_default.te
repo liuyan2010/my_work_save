@@ -1,0 +1,52 @@
+type hal_farfield_default, domain;
+type hal_farfield_default_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_farfield_default)
+
+binder_use(hal_farfield_default)
+
+add_service(hal_farfield_default, hal_farfield_service);
+
+allow hal_farfield_default servicemanager:binder call;
+allow hal_farfield_default servicemanager:binder transfer;
+
+binder_call(hal_farfield_client, hal_farfield_server)
+binder_call(hal_farfield_server, hal_farfield_client)
+
+add_hwservice(hal_farfield_server, hal_farfield_service)
+allow hal_farfield_client hal_farfield_service:service_manager { find add };
+allow priv_app hal_farfield_service:service_manager {find};
+allow platform_app hal_farfield_service:service_manager {find};
+allow hal_farfield_default platform_app:binder call;
+binder_call(system_app, hal_farfield_default)
+binder_call(priv_app, hal_farfield_default)
+binder_call(platform_app, hal_farfield_default)
+
+hal_client_domain(hal_farfield_default, hal_aas)
+
+allow hal_farfield_default debugfs_binder:dir search;
+
+allow shell hal_farfield_default:binder call;
+allow hal_farfield_default proc_idme:file { read open };
+allow hal_farfield_default proc_idme:dir search;
+allow hal_farfield_default mstar_voicesdk_service:service_manager find;
+allow hal_farfield_default audio_device:dir search;
+allow hal_farfield_default audio_device:chr_file { open read write ioctl };
+
+allow hal_farfield_default proc_idme:file { getattr open read };
+allow hal_farfield_default vndbinder_device:chr_file { read write open ioctl map };
+allow hal_farfield_default vndservicemanager:binder call;
+allow hal_farfield_default voicesdk_service:binder call;
+allow hal_farfield_default self:netlink_kobject_uevent_socket { read create bind setopt getopt };
+
+# Allow access to LED device for LED pattern control
+allow hal_farfield_default sysfs_leds:file { open read write getattr };
+
+# Allow access to mute state file for mute detection
+allow hal_farfield_default sysfs_mute_state:file { open read getattr watch };
+allow hal_farfield_default sysfs_mute_state:dir { search };
+
+# Allow toggle_voice_wakeup to run, enable owl enable by default
+allow hal_farfield_default hal_farfield_default:binder call;
+
+# Custom for TCL
+allow hal_farfield_default sysfs:file { read write open getattr };

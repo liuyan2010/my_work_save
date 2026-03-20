@@ -1,0 +1,6 @@
+attribute hal_farfield;
+attribute hal_farfield_client;
+attribute hal_farfield_server;
+
+# Mute state sysfs file type
+type sysfs_mute_state, fs_type, sysfs_type;

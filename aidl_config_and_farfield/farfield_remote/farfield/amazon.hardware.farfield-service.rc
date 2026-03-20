@@ -1,0 +1,24 @@
+service farfield-hal /vendor/bin/hw/amazon.hardware.farfield-service
+    class hal
+    user system
+    group root audio system
+    interface aidl amazon.hardware.farfield.IFarfield
+
+# Allow toggle_voice_wakeup to run, enable owl enable by default
+service toggle_wakeup_on /vendor/bin/hw/toggle_voice_wakeup on
+    disabled
+    oneshot
+
+service toggle_wakeup_off /vendor/bin/hw/toggle_voice_wakeup off
+    disabled
+    oneshot
+
+on property:persist.vt.owl.enable=true
+    write /dev/kmsg "(prop) run toggle_voice_wakeup on"
+    exec -- /system/bin/log -t init "(prop) run toggle_voice_wakeup on"
+    start toggle_wakeup_on
+
+on property:persist.vt.owl.enable=false
+    write /dev/kmsg "(prop) run toggle_voice_wakeup off"
+    exec -- /system/bin/log -t init "(prop) run toggle_voice_wakeup off"
+    start toggle_wakeup_off
